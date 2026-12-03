@@ -15,3 +15,7 @@ npm run render:props  # render with the text/colors in props.json
 Edit `props.json` to change the hook, the list of points, the call to action and the colors. The video length adjusts to the number of points (2 seconds per card). The template lives in `src/TikTokVideo.tsx`.
 
 Note: Remotion is free for individuals and companies of up to 3 people; larger companies need a [company license](https://www.remotion.dev/license).
+
+### Budgeting tips video
+
+`src/BudgetTips.tsx` is a fully animated, illustrated version: piggy bank, 50/30/20 donut chart, 24-hour clock, canceled subscriptions, spending tracker, and a "Follow" call to action. Render it with `npm run render:budget`.
