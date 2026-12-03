@@ -19,3 +19,5 @@ Note: Remotion is free for individuals and companies of up to 3 people; larger c
 ### Budgeting tips video
 
 `src/BudgetTips.tsx` is a fully animated, illustrated version: piggy bank, 50/30/20 donut chart, 24-hour clock, canceled subscriptions, spending tracker, and a "Follow" call to action. Render it with `npm run render:budget`.
+
+The voiceover (vidIQ, voice "Jessica") lives in `public/voice/line0–6.mp3`, one file per scene. Scene lengths in `src/voice.ts` stretch automatically to fit each line.

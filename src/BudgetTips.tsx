@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   interpolate,
   random,
+  Sequence,
   spring,
   useCurrentFrame,
   useVideoConfig,
@@ -12,7 +13,8 @@ import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
 import { flip } from "@remotion/transitions/flip";
 import { loadFont } from "@remotion/fonts";
-import { staticFile } from "remotion";
+import { Audio, staticFile } from "remotion";
+import { VOICE } from "./voice";
 
 // Poppins (SIL Open Font License) is bundled in public/fonts so renders work offline.
 const fontFamily = "Poppins";
@@ -31,11 +33,19 @@ const C = {
   white: "#ffffff",
 };
 
-export const HOOK = 90;
-export const TIP = 105;
-export const CTA = 90;
 export const TRANSITION = 12;
-export const BUDGET_DURATION = HOOK + TIP * 5 + CTA - TRANSITION * 6;
+// Minimum scene lengths; each scene stretches to fit its voiceover line (+ a short pause).
+const MIN = [90, 105, 105, 105, 105, 105, 90];
+export const SCENES = MIN.map((m, i) => Math.max(m, (VOICE[i]?.frames ?? 0) + 18 + (i > 0 ? TRANSITION : 0)));
+export const BUDGET_DURATION = SCENES.reduce((a, b) => a + b, 0) - TRANSITION * (SCENES.length - 1);
+
+/** Voice line for scene i, delayed past the incoming transition so lines never overlap. */
+const Voice: React.FC<{ i: number }> = ({ i }) =>
+  VOICE[i] ? (
+    <Sequence from={i > 0 ? TRANSITION : 0}>
+      <Audio src={staticFile(VOICE[i].file)} />
+    </Sequence>
+  ) : null;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -820,41 +830,48 @@ const t = linearTiming({ durationInFrames: TRANSITION });
 export const BudgetTips: React.FC = () => (
   <AbsoluteFill style={{ background: C.black }}>
     <TransitionSeries>
-      <TransitionSeries.Sequence durationInFrames={HOOK}>
+      <TransitionSeries.Sequence durationInFrames={SCENES[0]}>
+        <Voice i={0} />
         <HookScene />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={slide({ direction: "from-bottom" })} timing={t} />
-      <TransitionSeries.Sequence durationInFrames={TIP}>
+      <TransitionSeries.Sequence durationInFrames={SCENES[1]}>
+        <Voice i={1} />
         <TipLayout n={1} color={C.pink} bg={[C.pink, C.hot]} title="Pay yourself first" highlight={[1]} sub="Move money to savings the day you get paid, before you spend.">
           <Piggy />
         </TipLayout>
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-right" })} timing={t} />
-      <TransitionSeries.Sequence durationInFrames={TIP}>
+      <TransitionSeries.Sequence durationInFrames={SCENES[2]}>
+        <Voice i={2} />
         <TipLayout n={2} color={C.cyan} bg={[C.cyan, C.purple]} title="Use the 50/30/20 rule" highlight={[2]} sub="Half for needs, 30% for wants, 20% straight to savings.">
           <Donut />
         </TipLayout>
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={flip({ direction: "from-left" })} timing={t} />
-      <TransitionSeries.Sequence durationInFrames={TIP}>
+      <TransitionSeries.Sequence durationInFrames={SCENES[3]}>
+        <Voice i={3} />
         <TipLayout n={3} color={C.yellow} bg={[C.purple, C.yellow]} title="Wait 24 hours before buying" highlight={[1, 2]} sub="If you still want it tomorrow, then decide.">
           <WaitClock />
         </TipLayout>
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={t} />
-      <TransitionSeries.Sequence durationInFrames={TIP}>
+      <TransitionSeries.Sequence durationInFrames={SCENES[4]}>
+        <Voice i={4} />
         <TipLayout n={4} color={C.lime} bg={[C.hot, C.lime]} title="Cancel subscriptions you forgot" highlight={[0]} sub="Check your bank statement for sneaky monthly charges.">
           <Subscriptions />
         </TipLayout>
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={t} />
-      <TransitionSeries.Sequence durationInFrames={TIP}>
+      <TransitionSeries.Sequence durationInFrames={SCENES[5]}>
+        <Voice i={5} />
         <TipLayout n={5} color={C.purple} bg={[C.purple, C.pink]} title="Track every dollar for a month" highlight={[2]} sub="You can't fix what you can't see.">
           <Tracker />
         </TipLayout>
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={slide({ direction: "from-top" })} timing={t} />
-      <TransitionSeries.Sequence durationInFrames={CTA}>
+      <TransitionSeries.Sequence durationInFrames={SCENES[6]}>
+        <Voice i={6} />
         <CtaScene />
       </TransitionSeries.Sequence>
     </TransitionSeries>
