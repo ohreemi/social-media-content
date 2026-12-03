@@ -1,2 +1,17 @@
 # social-media-content
 Guide and resources for creating social media content, particularly TikTok videos with AI-powered tools
+
+## Video generation with Remotion
+
+Videos are built in code with [Remotion](https://www.remotion.dev) (React → MP4), sized 1080×1920 for TikTok/Reels/Shorts.
+
+```bash
+npm install
+npm run studio        # live preview & editor in the browser
+npm run render        # render with default text → out/tiktok.mp4
+npm run render:props  # render with the text/colors in props.json
+```
+
+Edit `props.json` to change the hook, the list of points, the call to action and the colors. The video length adjusts to the number of points (2 seconds per card). The template lives in `src/TikTokVideo.tsx`.
+
+Note: Remotion is free for individuals and companies of up to 3 people; larger companies need a [company license](https://www.remotion.dev/license).
