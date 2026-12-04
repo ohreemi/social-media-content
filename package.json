@@ -1,0 +1,22 @@
+{
+  "name": "social-media-content",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render TikTokVideo out/tiktok.mp4",
+    "render:props": "remotion render TikTokVideo out/tiktok.mp4 --props=./props.json",
+    "render:budget": "remotion render BudgetTips out/budgeting-tips.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}
