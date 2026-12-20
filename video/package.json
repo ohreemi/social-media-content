@@ -1,0 +1,40 @@
+{
+  "name": "social-media-video",
+  "version": "1.0.0",
+  "description": "Remotion templates for social media videos",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.550",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "render:vertical": "remotion render Tips-Vertical out/tips-vertical.mp4",
+    "render:square": "remotion render Tips-Square out/tips-square.mp4",
+    "render:landscape": "remotion render Tips-Landscape out/tips-landscape.mp4",
+    "render:all": "npm run render:vertical && npm run render:square && npm run render:landscape"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
