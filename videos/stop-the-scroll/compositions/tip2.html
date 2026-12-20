@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #3a1830; overflow: hidden; font-family: Inter; }
+    #tip2-ghost {
+      position: absolute; right: -60px; top: 1150px; font-family: "Archivo Black"; font-size: 900px;
+      line-height: 1; color: rgba(255, 255, 255, 0.05);
+    }
+    #tip2-tag { position: absolute; left: 120px; top: 310px; font-size: 38px; font-weight: 700; letter-spacing: 0.14em; color: rgba(255,255,255,0.6); }
+    #tip2-num { position: absolute; left: 128px; top: 360px; font-family: "Archivo Black"; font-size: 200px; line-height: 1; color: var(--accent, #ffd23f); }
+    #tip2-title { position: absolute; left: 120px; top: 590px; width: 740px; font-family: "Archivo Black"; font-size: 96px; line-height: 1.02; color: #fff; letter-spacing: -0.02em; }
+    #tip2-sub { position: absolute; left: 120px; top: 930px; width: 660px; font-size: 44px; font-weight: 700; line-height: 1.25; color: rgba(255,255,255,0.8); }
+  </style>
+  <div id="root" data-composition-id="tip2" data-width="1080" data-height="1920">
+    <div id="tip2-ghost" data-layout-ignore>2</div>
+    <div id="tip2-tag">HOOK</div>
+    <div id="tip2-num">2</div>
+    <div id="tip2-title"><span class="w">Ask</span> <span class="w">a</span> <span class="w" style="color:var(--accent,#ffd23f)">burning</span> <span class="w">question</span></div>
+    <div id="tip2-sub">“Why does no one watch past 0:03?”</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Arrive from the whip; title and line land as the voice says them.
+    tl.fromTo("#tip2-num", { y: 220, opacity: 0, filter: "blur(16px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#tip2-tag", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.1);
+    tl.fromTo("#tip2-ghost", { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power2.inOut" }, 0);
+    tl.fromTo("#tip2-title .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power4.out" }, 0.6);
+    tl.fromTo("#tip2-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.1);
+    // Leave: whip up, shorter than the arrival.
+    tl.to(["#tip2-tag", "#tip2-num", "#tip2-title", "#tip2-sub"], { y: -240, opacity: 0, filter: "blur(14px)", duration: 0.22, stagger: 0.02, ease: "power3.in" }, 4.3);
+    window.__timelines["tip2"] = tl;
+  </script>
+</template>
