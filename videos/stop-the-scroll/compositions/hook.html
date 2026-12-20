@@ -35,12 +35,12 @@
     tl.fromTo("#hk-num", { scale: 1.18, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
     tl.fromTo(".hk-glow", { scale: 0.8, opacity: 0.6 }, { scale: 1.05, opacity: 1, duration: 1.4, ease: "power2.inOut" }, 0);
     // Blur swap on one stage.
-    tl.to("#hk-a", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 1.25);
-    tl.set("#hk-b", { opacity: 1 }, 1.43);
-    tl.fromTo("#hk-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" }, 1.43);
-    tl.fromTo("#hk-b-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.0);
+    tl.to("#hk-a", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 1.22);
+    tl.set("#hk-b", { opacity: 1 }, 1.4);
+    tl.fromTo("#hk-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.12, ease: "power4.out" }, 1.4);
+    tl.fromTo("#hk-b-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.4);
     // Leave: whip up.
-    tl.to("#hk-b", { y: -260, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 3.18);
+    tl.to("#hk-b", { y: -260, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 3.58);
     window.__timelines["hook"] = tl;
   </script>
 </template>

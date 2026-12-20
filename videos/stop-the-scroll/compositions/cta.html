@@ -1,9 +1,9 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; background: #ffd23f; overflow: hidden; font-family: Inter; }
-    #cta-icon { position: absolute; left: 120px; top: 380px; width: 150px; height: 190px; }
-    #cta-title { position: absolute; left: 120px; top: 640px; width: 760px; font-family: "Archivo Black"; font-size: 150px; line-height: 0.98; color: #0e0e10; letter-spacing: -0.03em; }
-    #cta-sub { position: absolute; left: 120px; top: 980px; width: 660px; font-size: 54px; font-weight: 700; line-height: 1.2; color: rgba(14,14,16,0.78); }
+    #cta-icon { position: absolute; left: 120px; top: 330px; width: 150px; height: 190px; }
+    #cta-title { position: absolute; left: 120px; top: 570px; width: 760px; font-family: "Archivo Black"; font-size: 150px; line-height: 0.98; color: #0e0e10; letter-spacing: -0.03em; }
+    #cta-sub { position: absolute; left: 120px; top: 900px; width: 660px; font-size: 54px; font-weight: 700; line-height: 1.2; color: rgba(14,14,16,0.78); }
   </style>
   <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
     <svg id="cta-icon" viewBox="0 0 150 190">
@@ -18,7 +18,7 @@
     tl.fromTo("#root", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power2.inOut" }, 0);
     tl.fromTo("#cta-icon", { scale: 0.4, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.3);
     tl.fromTo("#cta-title .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.1, ease: "power4.out" }, 0.45);
-    tl.fromTo("#cta-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.8);
+    tl.fromTo("#cta-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.0);
     window.__timelines["cta"] = tl;
   </script>
 </template>
