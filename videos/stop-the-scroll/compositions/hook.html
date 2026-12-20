@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0e0e10; overflow: hidden; font-family: Inter; }
+    .hk-glow {
+      position: absolute; left: 140px; top: 420px; width: 800px; height: 800px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 210, 63, 0.22) 0%, rgba(255, 210, 63, 0) 65%);
+    }
+    #hk-a { position: absolute; left: 120px; top: 380px; width: 760px; }
+    #hk-pre { font-size: 60px; font-weight: 700; color: rgba(255, 255, 255, 0.82); }
+    #hk-num { font-family: "Archivo Black"; font-size: 380px; line-height: 0.95; color: var(--accent, #ffd23f); margin-top: 10px; }
+    #hk-unit { font-family: "Archivo Black"; font-size: 132px; line-height: 1; color: #fff; letter-spacing: -0.02em; }
+    #hk-b { position: absolute; left: 120px; top: 520px; width: 740px; opacity: 0; }
+    #hk-b-line { font-family: "Archivo Black"; font-size: 118px; line-height: 1.02; color: #fff; letter-spacing: -0.02em; }
+    #hk-b-line .hl { color: var(--accent, #ffd23f); }
+    #hk-b-arrow { font-size: 64px; font-weight: 900; color: var(--accent, #ffd23f); margin-top: 40px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="hk-glow" data-layout-ignore></div>
+    <div id="hk-a">
+      <div id="hk-pre">Viewers decide in</div>
+      <div id="hk-num">1</div>
+      <div id="hk-unit">SECOND.</div>
+    </div>
+    <div id="hk-b">
+      <div id="hk-b-line">
+        <span class="w">3</span> <span class="w">hooks</span> <span class="w">that</span>
+        <span class="w hl">stop</span> <span class="w hl">the</span> <span class="w hl">scroll</span>
+      </div>
+      <div id="hk-b-arrow">↓</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 is the thumbnail: the "1" is already on screen; it lands from slightly large.
+    tl.fromTo("#hk-num", { scale: 1.18, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo(".hk-glow", { scale: 0.8, opacity: 0.6 }, { scale: 1.05, opacity: 1, duration: 1.4, ease: "power2.inOut" }, 0);
+    // Blur swap on one stage.
+    tl.to("#hk-a", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, 1.25);
+    tl.set("#hk-b", { opacity: 1 }, 1.43);
+    tl.fromTo("#hk-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" }, 1.43);
+    tl.fromTo("#hk-b-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.0);
+    // Leave: whip up.
+    tl.to("#hk-b", { y: -260, opacity: 0, filter: "blur(14px)", duration: 0.22, ease: "power3.in" }, 3.18);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

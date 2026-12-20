@@ -1,0 +1,65 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"accent","type":"color","label":"Accent","default":"#FFD23F"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --accent: #ffd23f;
+        --ink: #ffffff;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0e0e10;
+      }
+      #root { width: 100%; height: 100%; position: relative; font-family: Inter; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="16.4"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="3.4" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="tip1" data-composition-id="tip1" data-composition-src="compositions/tip1.html"
+        data-start="3.4" data-duration="3.4" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="tip2" data-composition-id="tip2" data-composition-src="compositions/tip2.html"
+        data-start="6.8" data-duration="3.4" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="tip3" data-composition-id="tip3" data-composition-src="compositions/tip3.html"
+        data-start="10.2" data-duration="3.4" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="13.6" data-duration="2.8" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="progress" data-composition-id="progress" data-composition-src="compositions/progress.html"
+        data-start="3.4" data-duration="10.2" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <audio id="sfx-impact" class="clip" src="assets/sfx/impact.mp3" data-start="0" data-duration="2" data-media-start="0.01" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.365" data-duration="0.57" data-track-index="2" data-volume="0.9"></audio>
+      <audio id="sfx-whoosh-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="6.765" data-duration="0.57" data-track-index="2" data-volume="0.7"></audio>
+      <audio id="sfx-whoosh-3" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.165" data-duration="0.57" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="sfx-whoosh-4" class="clip" src="assets/sfx/whoosh.mp3" data-start="13.565" data-duration="0.57" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.mp3" data-start="13.84" data-duration="0.7" data-track-index="2" data-volume="0.9"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
