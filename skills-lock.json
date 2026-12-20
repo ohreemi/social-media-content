@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "autoae": {
+      "computedHash": "fb320db8a7cffd2cff6d5fa90c976ec5ced69c417eadb13bb7a897c26374c722",
+      "source": "autoae.online",
+      "sourceType": "well-known",
+      "sourceUrl": "https://autoae.online",
+      "wellKnownDigest": "sha256:6c134d713fcfb34fcbad6cee51a2d8882933d0a7997c912ca8d721dda2938ec2"
+    }
+  },
+  "version": 2
+}
